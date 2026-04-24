@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExpenseTracker.MainPage">
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="30,*,*,*,*"
+            ColumnDefinitions="*,*"
+            RowSpacing="4">
+            <Label Grid.Row="0" Grid.Column="0" Text="Expense Tracker"/>
+
+            <Label Grid.Row="0" Grid.Column="1" Text="Total Balance"></Label>
+            
+            <Picker Grid.Row="1" Grid.ColumnSpan="2" x:Name="PickerCategoryExpenser"></Picker>
+
+            <Entry Grid.Row="2" Grid.ColumnSpan="2" Text="Enter description"></Entry>
+            <Entry Grid.Row="3" Grid.ColumnSpan="2" Text="Enter amount"></Entry>
+
+            <Button Grid.Row="4" Grid.ColumnSpan="2" Text="save"/>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
