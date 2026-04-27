@@ -10,14 +10,25 @@
             RowSpacing="4">
             <Label Grid.Row="0" Grid.Column="0" Text="Expense Tracker"/>
 
-            <Label Grid.Row="0" Grid.Column="1" Text="Total Balance"></Label>
+            <Label x:Name="LabelTotalBalance" Grid.Row="0" Grid.Column="1" Text="Total Balance"></Label>
             
-            <Picker Grid.Row="1" Grid.ColumnSpan="2" x:Name="PickerCategoryExpenser"></Picker>
+            <Picker x:Name="PickerCategoryExpense" Grid.Row="1" Grid.ColumnSpan="2" Title="Select one expense category">
+                <Picker.Items>
+                    <x:String>Food</x:String>
+                    <x:String>Transport</x:String>
+                    <x:String>Housing</x:String>
+                    <x:String>Leisure</x:String>
+                    <x:String>Health</x:String>
+                    <x:String>Education</x:String>
+                    <x:String>Shopping</x:String>
+                    <x:String>Others</x:String>
+                </Picker.Items>
+            </Picker>
 
-            <Entry Grid.Row="2" Grid.ColumnSpan="2" Text="Enter description"></Entry>
-            <Entry Grid.Row="3" Grid.ColumnSpan="2" Text="Enter amount"></Entry>
+            <Entry x:Name="EntryDescription" Grid.Row="2" Grid.ColumnSpan="2" Placeholder="Enter description"></Entry>
+            <Entry x:Name="EntryAmount" Grid.Row="3" Grid.ColumnSpan="2" Placeholder="Enter amount"></Entry>
 
-            <Button Grid.Row="4" Grid.ColumnSpan="2" Text="save"/>
+            <Button x:Name="ButtonSave" Grid.Row="4" Grid.ColumnSpan="2" Text="save" Clicked="ButtonSave_Clicked"/>
         </Grid>
     </ScrollView>
 
