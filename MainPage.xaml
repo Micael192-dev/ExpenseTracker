@@ -6,13 +6,14 @@
     <ScrollView>
         <Grid
             RowDefinitions="30,*,*,*,*"
-            ColumnDefinitions="*,*"
-            RowSpacing="4">
-            <Label Grid.Row="0" Grid.Column="0" Text="Expense Tracker"/>
+            RowSpacing="4"
+            ColumnDefinitions="*,*,*,*"
+            ColumnSpacing="4">
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Expense Tracker"/>
 
-            <Label x:Name="LabelTotalBalance" Grid.Row="0" Grid.Column="1" Text="Total Balance"></Label>
+            <Label x:Name="LabelTotalBalance" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Text="Total Balance"></Label>
             
-            <Picker x:Name="PickerCategoryExpense" Grid.Row="1" Grid.ColumnSpan="2" Title="Select one expense category">
+            <Picker x:Name="PickerCategoryExpense" Grid.Row="1" Grid.ColumnSpan="3" Title="Select one expense category">
                 <Picker.Items>
                     <x:String>Food</x:String>
                     <x:String>Transport</x:String>
@@ -25,10 +26,13 @@
                 </Picker.Items>
             </Picker>
 
-            <Entry x:Name="EntryDescription" Grid.Row="2" Grid.ColumnSpan="2" Placeholder="Enter description"></Entry>
-            <Entry x:Name="EntryAmount" Grid.Row="3" Grid.ColumnSpan="2" Placeholder="Enter amount"></Entry>
+            <Button x:Name="ButtonOpenHistoryExpenses" Grid.Row="1" Grid.Column="3" Text="Open History Expenses" 
+                    Clicked="ButtonOpenHistoryExpenses_Clicked"></Button>
 
-            <Button x:Name="ButtonSave" Grid.Row="4" Grid.ColumnSpan="2" Text="save" Clicked="ButtonSave_Clicked"/>
+            <Entry x:Name="EntryDescription" Grid.Row="2" Grid.ColumnSpan="4" Placeholder="Enter description"></Entry>
+            <Entry x:Name="EntryAmount" Grid.Row="3" Grid.ColumnSpan="4" Placeholder="Enter amount"></Entry>
+
+            <Button x:Name="ButtonSave" Grid.Row="4" Grid.ColumnSpan="4" Text="save" Clicked="ButtonSave_Clicked"/>
         </Grid>
     </ScrollView>
 

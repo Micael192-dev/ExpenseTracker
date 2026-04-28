@@ -34,4 +34,10 @@ public partial class MainPage : ContentPage
 		}
 	}
 
+    private async void ButtonOpenHistoryExpenses_Clicked(object sender, EventArgs e)
+	{
+		// change page of MainPage to HistoryExpensesPage
+		await Shell.Current.GoToAsync("HistoryExpensesPage");
+	}
+
 }
