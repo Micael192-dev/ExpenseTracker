@@ -32,4 +32,17 @@ public class DatabaseService
         await Init();
         return await _database!.Table<Expense>().ToListAsync();
     }
+
+    public async Task<double> CalculateTotalBalance()
+    {
+        List<Expense> expensesDatabase = await GetExpenses();
+        double valueTotalBalance=0;
+
+        foreach (Expense expense in expensesDatabase)
+        {
+            valueTotalBalance+=expense.Amount;
+        }
+
+        return valueTotalBalance;
+    }
 }

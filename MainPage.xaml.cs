@@ -8,6 +8,7 @@ public partial class MainPage : ContentPage
 	{
 		this.databaseService=databaseService;
 		InitializeComponent();
+		SetValueTextLabelNumberTotalBalance();
 	}
 
     private async void ButtonSave_Clicked(object sender, EventArgs e)
@@ -31,6 +32,10 @@ public partial class MainPage : ContentPage
 		{
 			// add expense in database 
 			await databaseService.AddExpense(expense);
+			
+			// update the value of LabelNumberTotalBalance.Text
+			double valueTotalBalanceUpdate=double.Parse(LabelNumberTotalBalance.Text)+double.Parse(EntryAmount.Text);
+			LabelNumberTotalBalance.Text=valueTotalBalanceUpdate.ToString();
 		}
 	}
 
@@ -38,6 +43,12 @@ public partial class MainPage : ContentPage
 	{
 		// change page of MainPage to HistoryExpensesPage
 		await Shell.Current.GoToAsync("HistoryExpensesPage");
+	}
+
+	private async void SetValueTextLabelNumberTotalBalance()
+	{
+		double value= await this.databaseService.CalculateTotalBalance();
+		LabelNumberTotalBalance.Text=value.ToString();
 	}
 
 }
