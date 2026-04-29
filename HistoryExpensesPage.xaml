@@ -4,21 +4,38 @@
              x:Class="ExpenseTracker.HistoryExpensesPage">
 
     <ScrollView>
-        <Label 
-            Text="History Expenses"
-            HorizontalOptions="Center" />
-        <CollectionView x:Name="ExpenseCards">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border HorizontalOptions="Center" WidthRequest="300" Background="Purple" StrokeShape="RoundRectangle 5">
-                        <Grid MaximumWidthRequest="300" ColumnDefinitions="*,*,*" Padding="10">
-                            <Label Grid.Column="0" Text="{Binding Description}"/>
-                            <Label Grid.Column="1" Text="{Binding Amount}"/>
-                            <Label Grid.Column="2" Text="{Binding Category}"/>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <Grid RowDefinitions="25,75,*">
+            <Label 
+                Grid.Row="0"
+                Text="History Expenses"
+                HorizontalOptions="Center" />
+            
+            <Picker x:Name="PickerCategoryExpenses" Grid.Row="1" Title="Select one category of expense" Focused="PickerCategoryExpenses_Focused">
+                <Picker.Items>
+                    <x:String>Food</x:String>
+                    <x:String>Transport</x:String>
+                    <x:String>Housing</x:String>    
+                    <x:String>Leisure</x:String>
+                    <x:String>Health</x:String>
+                    <x:String>Education</x:String>
+                    <x:String>Shopping</x:String>
+                    <x:String>Others</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <CollectionView x:Name="CollectionViewExpenseCards" Grid.Row="2">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border HorizontalOptions="Center" WidthRequest="300" Background="Purple" StrokeShape="RoundRectangle 5">
+                            <Grid MaximumWidthRequest="300" ColumnDefinitions="*,*,*" Padding="10">
+                                <Label Grid.Column="0" Text="{Binding Description}"/>
+                                <Label Grid.Column="1" Text="{Binding Amount}"/>
+                                <Label Grid.Column="2" Text="{Binding Category}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
     </ScrollView>
 </ContentPage>
