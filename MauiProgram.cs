@@ -18,6 +18,7 @@ public static class MauiProgram
 		// add DatabaseService in app
 		builder.Services.AddSingleton<DatabaseService>();
 		builder.Services.AddTransient<MainPage>();
+		builder.Services.AddTransient<HistoryExpensesPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();
