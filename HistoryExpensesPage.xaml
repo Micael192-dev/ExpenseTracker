@@ -4,13 +4,14 @@
              x:Class="ExpenseTracker.HistoryExpensesPage">
 
     <ScrollView>
-        <Grid RowDefinitions="25,75,*">
-            <Label 
-                Grid.Row="0"
-                Text="History Expenses"
-                HorizontalOptions="Center" />
+        <Grid RowDefinitions="25,25,75,*" ColumnDefinitions="*,*">
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="History Expenses" HorizontalOptions="Center" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Total Balance this category: " HorizontalOptions="End" />
+            <Label x:Name="LabelTotalBalanceCategory" Grid.Row="1" Grid.Column="1" />
             
-            <Picker x:Name="PickerCategoryExpenses" Grid.Row="1" Title="Select one category of expense" Focused="PickerCategoryExpenses_Focused">
+            <Picker x:Name="PickerCategoryExpenses" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                    Title="Select one category of expense" Focused="PickerCategoryExpenses_Focused">
                 <Picker.Items>
                     <x:String>Food</x:String>
                     <x:String>Transport</x:String>
@@ -23,7 +24,7 @@
                 </Picker.Items>
             </Picker>
 
-            <CollectionView x:Name="CollectionViewExpenseCards" Grid.Row="2">
+            <CollectionView x:Name="CollectionViewExpenseCards" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border HorizontalOptions="Center" WidthRequest="300" Background="Purple" StrokeShape="RoundRectangle 5">
