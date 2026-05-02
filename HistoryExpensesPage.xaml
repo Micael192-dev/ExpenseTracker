@@ -27,11 +27,12 @@
             <CollectionView x:Name="CollectionViewExpenseCards" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Border HorizontalOptions="Center" WidthRequest="300" Background="Purple" StrokeShape="RoundRectangle 5">
-                            <Grid MaximumWidthRequest="300" ColumnDefinitions="*,*,*" Padding="10">
-                                <Label Grid.Column="0" Text="{Binding Description}"/>
-                                <Label Grid.Column="1" Text="{Binding Amount}"/>
-                                <Label Grid.Column="2" Text="{Binding Category}"/>
+                        <Border HorizontalOptions="Center" WidthRequest="400" Background="Purple" StrokeShape="RoundRectangle 5">
+                            <Grid ColumnDefinitions="*,*,*,*,*" Padding="10">
+                                <Label Grid.Column="0" Text="{Binding Description}" VerticalOptions="Center"/>
+                                <Entry Grid.Column="1" Text="{Binding Amount}" Completed="EntryAmountExpense_Completed" />
+                                <Label Grid.Column="2" Text="{Binding Category}" VerticalOptions="Center" />
+                                <Button Grid.Column="3" Text="Delete" Clicked="ButtonDeleteExpense_Clicked"/>
                             </Grid>
                         </Border>
                     </DataTemplate>

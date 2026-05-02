@@ -11,6 +11,13 @@ public partial class MainPage : ContentPage
 		SetValueTextLabelNumberTotalBalance();
 	}
 
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
+		// set the text of LabelNumberTotalBalance when user back to MainPage from HistoryExpensesPage
+		SetValueTextLabelNumberTotalBalance();
+	}
+
     private async void ButtonSave_Clicked(object sender, EventArgs e)
 	{
 		// create Instance of Expense
